@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <section id="login" class="login-screen">
+  <section id="login" class="login-screen hidden">
     <div class="login-card">
       <div class="logo-mark">N</div>
       <h1>Nova Browser</h1>
@@ -21,13 +21,13 @@
     </div>
   </section>
 
-  <main id="browser-app" class="app hidden">
+  <main id="browser-app" class="app">
     <header class="chrome">
       <div class="tab-strip">
         <div id="tabs" class="tabs"></div>
         <button id="new-tab" class="tab-add" title="New tab">+</button>
         <div class="window-space"></div>
-        <button id="logout" class="top-action" title="Lock browser">Lock</button>
+        <button id="logout" class="top-action" title="Lock browser"></button>
       </div>
       <div class="toolbar">
         <div class="nav-buttons">
@@ -53,7 +53,7 @@
     <footer class="statusbar">
       <span><i class="status-dot"></i> Remote Chromium</span>
       <span id="status">Connecting…</span>
-      <span>Nova Browser</span>
+      <span>Eclipse X [revamped]</span>
     </footer>
     <div id="toast" class="toast"></div>
   </main>

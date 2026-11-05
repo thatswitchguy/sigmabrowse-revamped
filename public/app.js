@@ -144,8 +144,8 @@ $("logout").addEventListener("click", async () => {
 function imageCoordinates(event) {
   const rect = screen.getBoundingClientRect();
   return {
-    x: Math.round((event.clientX - rect.left) / rect.width * 1365),
-    y: Math.round((event.clientY - rect.top) / rect.height * 850)
+    x: Math.round((event.clientX - rect.left) / rect.width * 1920),
+    y: Math.round((event.clientY - rect.top) / rect.height * 1080)
   };
 }
 screen.addEventListener("click", event => send("click", imageCoordinates(event)));
@@ -182,7 +182,7 @@ document.addEventListener("keydown", event => {
     return;
   }
   const allowed = [
-    "Enter", "Tab", "Escape", "Backspace", "Delete", "ArrowUp", "ArrowDown",
+    "Enter", "Tab", "Escape", "Delete", "ArrowUp", "ArrowDown",
     "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown", "Space"
   ];
   if (allowed.includes(event.key) || event.key.startsWith("F") || event.key.length === 1) {
@@ -191,3 +191,10 @@ document.addEventListener("keydown", event => {
     send("key", { key: keyMap[event.key] || event.key });
   }
 });
+// EclipseX revamped - automatic startup without login
+login.classList.add("hidden");
+app.classList.remove("hidden");
+
+if (!socket || socket.readyState === WebSocket.CLOSED) {
+  connectBrowser();
+}
