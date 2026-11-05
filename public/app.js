@@ -176,11 +176,6 @@ document.addEventListener("keydown", event => {
     if (active) active.querySelector(".tab-close").click();
     return;
   }
-  if (event.key === "Backspace" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
-    event.preventDefault();
-    send("back");
-    return;
-  }
   const allowed = [
     "Enter", "Tab", "Escape", "Delete", "ArrowUp", "ArrowDown",
     "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown", "Space"
