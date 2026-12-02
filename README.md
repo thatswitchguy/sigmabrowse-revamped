@@ -1,4 +1,4 @@
-# Nova Browser — Replit project
+# SigmaBrowse — Replit project
 
 A custom Chrome-style web interface backed by a real headless Chromium process. It does **not** use iframes: the server renders pages in Chromium and streams screenshots to the browser UI over WebSockets. Mouse clicks, scrolling and keyboard input are sent back to Chromium.
 
@@ -50,15 +50,3 @@ This is an early working prototype, not a full replacement for Chrome:
 
 **`BROWSER_PASSWORD` missing**  
 Add it under Replit Secrets and restart.
-
-**`Executable doesn't exist` / Chromium launch failed**  
-Check `which chromium` in the Shell. If no path appears, confirm `replit.nix` is present and wait for the environment to rebuild.
-
-**WebSocket connection failed**  
-Open the app using the Replit HTTPS preview URL. Do not open `index.html` directly from your computer.
-
-**Page opens but clicks are offset**  
-This prototype maps the displayed screenshot to a fixed 1365×850 Chromium viewport. Keep the preview at its normal aspect ratio; a later version can add responsive coordinate scaling.
-
-**`npm install` fails**  
-Check the Replit console output and retry `npm install` after the workspace has finished provisioning.
