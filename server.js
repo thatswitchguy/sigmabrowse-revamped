@@ -386,7 +386,7 @@ wss.on("connection", async ws => {
       } finally {
         screenshotBusy = false;
       }
-    }, 200);
+    }, 0.1);
 
   } catch (error) {
     send({
